@@ -16,11 +16,13 @@ binary DICOM data (files with no extension) and JPEG thumbnails.
 
 Three independent dataset roots, each with the same pattern (manifest + data + thumbnails):
 
-- `demo/` — the main flat collection (~900 DICOM files). Each DICOM file is named by its
-  bare `SOPInstanceUID` (no extension) and sits directly in `demo/`. Thumbnails live in
-  `demo/thumb/`. Many small topic-specific manifests live here, one per viewer feature being
-  demonstrated (e.g. `color.xml`, `video.xml`, `rt.xml`, `seg.xml`, `sr.xml`, `ko.xml`, the
-  `pr-*.xml` presentation-state samples, `pixel-*.xml`, `compression*.xml`).
+- `demo/` — the main collection (~900 DICOM files), organised as one folder per case. Each
+  topic manifest `demo/<case>.xml` (one per viewer feature being demonstrated, e.g. `color.xml`,
+  `video.xml`, `rt.xml`, `seg.xml`, `sr.xml`, `ko.xml`, the `pr-*.xml` presentation-state samples,
+  `pixel-*.xml`, `compression*.xml`) has a matching folder `demo/<case>/` holding its DICOM files
+  (named by bare `SOPInstanceUID`, no extension) and `demo/<case>/thumb/` for its thumbnails.
+  Folders are self-contained: a file used by two cases is copied into both.
+  The manifests stay at `demo/<case>.xml` because https://weasis.org/en/demo/ links to those URLs.
 - `3d/` — `head-neck.xml` plus `3d/head-neck/` containing files named by `SOPInstanceUID`.
 - `Lumbar/` — `mf.xml` plus per-series subfolders (`3-PlaneLoc/`, `SagT2frFSES/`, …) of
   `IM-XXXX-XXXX.dcm` files, with thumbnails in `Lumbar/thumb/`.
@@ -40,15 +42,15 @@ Key attributes when editing or adding entries:
 
 - `arcQuery@baseUrl` — absolute URL prefix the viewer resolves downloads against
   (e.g. `https://nroduit.github.io/demo-archive/demo/`).
-- `Instance@DirectDownloadFile` — path resolved relative to `baseUrl`. In `demo/` this is the
-  bare `SOPInstanceUID` (file sits in `demo/`); in `Lumbar/` it is a subpath like
+- `Instance@DirectDownloadFile` — path resolved relative to `baseUrl`. In `demo/` this is
+  `<case>/<SOPInstanceUID>` (e.g. `color/1.2.40...`); in `Lumbar/` it is a subpath like
   `/3-PlaneLoc/IM-0001-0001.dcm`.
 - `Series@DirectDownloadThumbnail` — path to the JPEG thumbnail, resolved the same way.
 - UIDs must be consistent: `Instance@SOPInstanceUID` matches the data file's UID, and
   `SeriesInstanceUID` / `StudyInstanceUID` group instances correctly.
 
 When adding a sample: drop the DICOM file (named by its SOPInstanceUID for `demo/`) and its
-thumbnail into the right folder, then add the matching `Instance`/`Series`/`Study` node to the
+thumbnail into the case folder (`demo/<case>/` and `demo/<case>/thumb/`), then add the matching `Instance`/`Series`/`Study` node to the
 manifest so the path, UIDs, and `baseUrl` resolve to the new file.
 
 ## Conventions
