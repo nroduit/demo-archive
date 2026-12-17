@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest uid="5b4daf60-bd13-48c3-93af-6c64bfc10d3c" xmlns="http://www.weasis.org/xsd/2.5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<arcQuery arcId="local" baseUrl="https://nroduit.github.io/demo-archive/demo/">
+		<Patient PatientID="videosample" PatientName="TEST^Video" PatientSex="O">
+			<Study StudyDate="20261217" StudyDescription="Test videos (synthetic)" StudyID="1" StudyInstanceUID="2.25.147858651172234461971830955693351411941" StudyTime="120000">
+				<Series Modality="XC" SeriesDescription="H.264 1280 x 720, 30 fps" SeriesInstanceUID="2.25.334337277850877114383790854285392394299" SeriesNumber="1">
+					<Instance DirectDownloadFile="video/2.25.63838430635052066396568937034852006919" InstanceNumber="1" SOPInstanceUID="2.25.63838430635052066396568937034852006919"/>
+				</Series>
+				<Series Modality="XC" SeriesDescription="MPEG-2 720 x 576, 25 fps" SeriesInstanceUID="2.25.13932879697117551949949279881423835412" SeriesNumber="2">
+					<Instance DirectDownloadFile="video/2.25.205313586931406739732714713871709970657" InstanceNumber="1" SOPInstanceUID="2.25.205313586931406739732714713871709970657"/>
+				</Series>
+			</Study>
+		</Patient>
+	</arcQuery>
+</manifest>

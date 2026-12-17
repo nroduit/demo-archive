@@ -1,0 +1,25 @@
+Weasis demo samples: license notice
+
+There is no single license for this repository. The DICOM files come from
+several sources, and each study keeps the terms of its source. SOURCES.md lists
+the source and the terms of every folder, and names the ones that are unknown.
+
+1. Material made for this repository
+
+   The manifests, the documentation, the scripts of tools/, the synthetic
+   samples (demo/audio, demo/ecg, demo/pdf, demo/video) and the key objects and
+   presentation states of demo/ko are dedicated to the public domain under
+   CC0 1.0 Universal. The text is in LICENSES/CC0-1.0.txt.
+
+   This does not cover the images that a manifest, a key object, a presentation
+   state or a thumbnail refers to or shows.
+
+2. Material of others
+
+   All the other DICOM files, and the thumbnails made from them, belong to their
+   authors. Nothing in this repository grants a right on them. Where SOURCES.md
+   tells that no written terms were found, or that the source is unknown, ask the
+   author before you redistribute the files.
+
+The samples are for testing and demonstration only. They are provided as they
+are, without warranty of any kind, and are not for clinical use.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest uid="a5c4c093-a40f-4231-a94b-4600668cd7d4" xmlns="http://www.weasis.org/xsd/2.5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<arcQuery arcId="local" baseUrl="https://nroduit.github.io/demo-archive/demo/">
+		<Patient PatientID="test-pdf" PatientName="TEST^PDF" PatientSex="O">
+			<Study StudyDate="20261217" StudyDescription="Encapsulated PDF" StudyID="1" StudyInstanceUID="2.25.45220261102719495234216320668052654973" StudyTime="120000">
+				<Series Modality="DOC" SeriesDescription="Encapsulated PDF" SeriesInstanceUID="2.25.327834490093519988126140627453678059448" SeriesNumber="1">
+					<Instance DirectDownloadFile="pdf/2.25.48394004401332718041719761085224737094" InstanceNumber="1" SOPInstanceUID="2.25.48394004401332718041719761085224737094"/>
+				</Series>
+			</Study>
+			<Study StudyDate="20261217" StudyDescription="ECG in PDF" StudyID="2" StudyInstanceUID="2.25.227581990327505638337599684748904652991" StudyTime="120000">
+				<Series Modality="DOC" SeriesDescription="ECG in PDF" SeriesInstanceUID="2.25.311471632533746979443536844746821085208" SeriesNumber="1">
+					<Instance DirectDownloadFile="pdf/2.25.7279633974977048946446986736275634758" InstanceNumber="1" SOPInstanceUID="2.25.7279633974977048946446986736275634758"/>
+				</Series>
+			</Study>
+		</Patient>
+	</arcQuery>
+</manifest>

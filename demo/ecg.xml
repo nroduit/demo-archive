@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest uid="6833be94-2541-4262-a7ad-3ae0c52462ae" xmlns="http://www.weasis.org/xsd/2.5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<arcQuery arcId="local" baseUrl="https://nroduit.github.io/demo-archive/demo/">
+		<Patient PatientBirthDate="19600101" PatientID="T261-SYNTH" PatientName="Synthetic^Waveform^12lead" PatientSex="O">
+			<Study StudyDate="20261010" StudyDescription="Synthetic waveforms for T.261 compression" StudyID="1" StudyInstanceUID="2.25.81532140922750196305137413566108742001" StudyTime="120000">
+				<Series Modality="ECG" SeriesDescription="12-lead 500 Hz rhythm + median" SeriesInstanceUID="2.25.132593005947809391391645379665586585926" SeriesNumber="1">
+					<Instance DirectDownloadFile="ecg/2.25.35272233027725662939763594842403543323" InstanceNumber="1" SOPInstanceUID="2.25.35272233027725662939763594842403543323"/>
+				</Series>
+			</Study>
+		</Patient>
+	</arcQuery>
+</manifest>

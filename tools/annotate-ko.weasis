@@ -1,0 +1,57 @@
+# Measurements, labels and key objects of the sample demo/ko (lumbar MR), drawn and written by Weasis 5
+# Parameters: data = folder with the MR files only, node = DICOM node that receives the new objects
+# Then: dicom:send --new --node <node>, and tools/recolor-pr.py on the presentation states
+dicom:load --path ${data} --wait all
+@wait dicom:study.opened --timeout 15
+$t1 = dicom:open --series 1.2.840.113619.2.176.2025.1499492.7409.1172755464.919 --viewer-type 2d --wait
+view2d:grid --view ${t1.target.view} --panes 1
+$c = view2d:scroll --view ${t1.target.view} --image 6
+@expect ${c.target.series} == 1.2.840.113619.2.176.2025.1499492.7409.1172755464.919
+@expect ${c.target.image} == 6
+view2d:measure --view ${t1.target.view} --tool-key weasis.cobb-angle --points 262,101,322,113,222,439,262,412
+view2d:measure --view ${t1.target.view} --tool-key weasis.line --points 236,267,236,290
+view2d:measure --view ${t1.target.view} --tool-key weasis.line --points 226,333,226,358
+view2d:measure --view ${t1.target.view} --tool-key weasis.line --points 233,403,243,424
+view2d:annotate --view ${t1.target.view} --label-at 284,126 --text "L1"
+view2d:annotate --view ${t1.target.view} --label-at 262,182 --text "L2"
+view2d:annotate --view ${t1.target.view} --label-at 230,243 --text "L3"
+view2d:annotate --view ${t1.target.view} --label-at 218,312 --text "L4"
+view2d:annotate --view ${t1.target.view} --label-at 218,384 --text "L5"
+view2d:annotate --view ${t1.target.view} --label-at 258,440 --text "S1"
+view2d:annotate --view ${t1.target.view} --label-at 90,110 --text "L1-S1 angle and disc heights"
+$t2 = dicom:open --series 1.2.840.113619.2.176.2025.1499492.7409.1172755464.918 --viewer-type 2d --wait
+view2d:grid --view ${t2.target.view} --panes 1
+$c = view2d:scroll --view ${t2.target.view} --image 6
+@expect ${c.target.series} == 1.2.840.113619.2.176.2025.1499492.7409.1172755464.918
+@expect ${c.target.image} == 6
+view2d:measure --view ${t2.target.view} --tool-key weasis.line --points 269,277,289,283
+view2d:measure --view ${t2.target.view} --tool-key weasis.line --points 259,345,284,345
+view2d:measure --view ${t2.target.view} --tool-key weasis.line --points 272,405,296,394
+view2d:annotate --view ${t2.target.view} --label-at 284,126 --text "L1"
+view2d:annotate --view ${t2.target.view} --label-at 262,182 --text "L2"
+view2d:annotate --view ${t2.target.view} --label-at 230,243 --text "L3"
+view2d:annotate --view ${t2.target.view} --label-at 218,312 --text "L4"
+view2d:annotate --view ${t2.target.view} --label-at 218,384 --text "L5"
+view2d:annotate --view ${t2.target.view} --label-at 258,440 --text "S1"
+view2d:annotate --view ${t2.target.view} --label-at 90,110 --text "Canal diameter at three discs"
+$ax = dicom:open --series 1.2.840.113619.2.176.2025.1499492.7409.1172755464.920 --viewer-type 2d --wait
+view2d:grid --view ${ax.target.view} --panes 1
+$c = view2d:scroll --view ${ax.target.view} --image 3
+@expect ${c.target.series} == 1.2.840.113619.2.176.2025.1499492.7409.1172755464.920
+@expect ${c.target.image} == 3
+view2d:measure --view ${ax.target.view} --tool-key weasis.polygon --points 214.4,279.1,216.9,274.8,222.5,273.9,231.2,275.1,240.0,277.9,247.5,279.4,257.5,278.6,267.5,277.6,276.2,276.0,282.5,276.0,286.9,280.4,287.9,286.6,285.6,292.9,279.4,301.6,273.1,308.5,268.1,312.6,263.8,314.4,261.9,319.1,258.8,323.5,253.1,326.0,245.0,326.6,240.6,326.0,236.2,322.6,234.4,317.6,230.0,315.4,225.6,309.8,221.2,302.9,216.2,294.1,213.5,287.9
+view2d:annotate --view ${ax.target.view} --label-at 250,90 --text "Dural sac, L5-S1"
+$ax = dicom:open --series 1.2.840.113619.2.176.2025.1499492.7409.1172755464.920 --viewer-type 2d --wait
+view2d:grid --view ${ax.target.view} --panes 1
+$c = view2d:scroll --view ${ax.target.view} --image 9
+@expect ${c.target.series} == 1.2.840.113619.2.176.2025.1499492.7409.1172755464.920
+@expect ${c.target.image} == 9
+view2d:measure --view ${ax.target.view} --tool-key weasis.polygon --points 214,262,223,255,240,254,256,254,276,254,287,258,287,266,281,277,272,288,262,299,252,301,243,300,234,290,224,279,217,270
+view2d:annotate --view ${ax.target.view} --label-at 250,90 --text "Dural sac, L4-L5"
+$ax = dicom:open --series 1.2.840.113619.2.176.2025.1499492.7409.1172755464.920 --viewer-type 2d --wait
+view2d:grid --view ${ax.target.view} --panes 1
+$c = view2d:scroll --view ${ax.target.view} --image 16
+@expect ${c.target.series} == 1.2.840.113619.2.176.2025.1499492.7409.1172755464.920
+@expect ${c.target.image} == 16
+view2d:measure --view ${ax.target.view} --tool-key weasis.polygon --points 220,286,228,274,240,271,255,270,270,272,283,279,281,288,272,300,263,309,256,312,246,311,238,303,230,296
+view2d:annotate --view ${ax.target.view} --label-at 250,90 --text "Dural sac, L3-L4"

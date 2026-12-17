@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest uid="b9430b07-1159-4f2b-b5dc-b7246360f72d" xmlns="http://www.weasis.org/xsd/2.5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<arcQuery arcId="local" baseUrl="https://nroduit.github.io/demo-archive/demo/">
+		<Patient PatientID="test-audio" PatientName="TEST^Audio" PatientSex="O">
+			<Study StudyDate="20261217" StudyDescription="Audio test (synthetic melody)" StudyID="1" StudyInstanceUID="2.25.60266858101083156640976369662882893205" StudyTime="120000">
+				<Series Modality="AU" SeriesDescription="Melody, 8 kHz mu-law" SeriesInstanceUID="2.25.280344879122007123432765915917053215860" SeriesNumber="1">
+					<Instance DirectDownloadFile="audio/2.25.312455296330104147399765935647036675057" InstanceNumber="1" SOPInstanceUID="2.25.312455296330104147399765935647036675057"/>
+				</Series>
+			</Study>
+		</Patient>
+	</arcQuery>
+</manifest>
